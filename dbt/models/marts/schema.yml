@@ -11,6 +11,12 @@ models:
     columns:
       - name: product_id
         tests: [unique, not_null]
+      - name: category
+        tests:
+          - not_null
+          - accepted_values:          # Part E.5: only the three known categories
+              arguments:
+                values: ['Electronics', 'Furniture', 'Accessories']
 
   - name: dim_date
     columns:
